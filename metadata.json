@@ -1,0 +1,5 @@
+{
+  "name": "Stalker",
+  "description": "Ferramenta OSINT para busca de usernames em múltiplas plataformas.",
+  "requestFramePermissions": []
+}

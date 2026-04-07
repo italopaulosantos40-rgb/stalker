@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user-specific data and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth UID." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "displayName": { "type": "string", "description": "User's display name." },
+        "photoURL": { "type": "string", "format": "uri", "description": "User's profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the profile was created." }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SearchHistory": {
+      "title": "Search History",
+      "description": "Records of searches performed by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who performed the search." },
+        "username": { "type": "string", "description": "The target username searched." },
+        "timestamp": { "type": "integer", "description": "Unix timestamp of the search." },
+        "matches": { "type": "integer", "description": "Number of matches found." },
+        "exposureScore": { "type": "integer", "description": "Exposure percentage score." }
+      },
+      "required": ["userId", "username", "timestamp", "matches"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "SearchHistory",
+      "description": "Subcollection of search history for a specific user."
+    }
+  }
+}
